@@ -1,0 +1,34 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+
+const gallery = [
+  { file: 'store-front.webp', label: 'Store front', ratio: 'aspect-[4/3] md:row-span-2 md:aspect-auto' },
+  { file: 'store-interior.webp', label: 'Store interior', ratio: 'aspect-square' },
+  { file: 'store-display.webp', label: 'Store display', ratio: 'aspect-[4/3]' },
+  { file: 'store-shoes.webp', label: 'Shoe selection', ratio: 'aspect-[4/5] md:col-span-2 md:aspect-[2/1]' },
+  { file: 'store-cleaning-workshop.webp', label: 'Shoe cleaning workshop', ratio: 'aspect-square' },
+  { file: 'store-detail.webp', label: 'Store detail', ratio: 'aspect-[4/3]' },
+];
+---
+<MainLayout title="About | Locality Sport">
+  <section class="bg-white px-6 py-24 lg:px-10 lg:py-36">
+    <div class="mx-auto max-w-7xl">
+      <p class="mb-5 text-xs font-black uppercase tracking-[0.2em] text-locality-muted">About us</p>
+      <h1 class="max-w-5xl text-6xl font-black leading-[0.88] tracking-[-0.07em] sm:text-8xl">More than<br />just a shoe store.</h1>
+      <div class="mt-16 max-w-3xl space-y-7 text-lg leading-relaxed text-locality-muted sm:text-xl">
+        <p>LOCALITY SPORT SHOES &amp; CARE is a modern sportswear destination dedicated to delivering high-quality, locally sourced footwear and accessories. We specialize in performance-driven shoes for football, basketball, running, and other athletic pursuits—designed to meet the demands of both amateurs and professionals.</p>
+        <p>Rooted in a contemporary retail concept, our store combines functionality and comfort with a clean, inviting interior. Every aspect of LOCALITY is designed to enhance your shopping experience—from product selection to aftercare services.</p>
+        <p>More than just a shoe store, we offer value-added experiences such as our in-house shoe cleaning workshop, where care meets craft. Whether you’re upgrading your game or maintaining your gear, LOCALITY is your trusted partner in sport and style.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-locality-line bg-[#f7f7f7] px-6 py-20 lg:px-10 lg:py-28">
+    <div class="mx-auto max-w-7xl">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"><div><p class="mb-3 text-xs font-black uppercase tracking-[0.2em] text-locality-muted">Inside Locality</p><h2 class="text-4xl font-black tracking-[-0.05em] sm:text-6xl">A closer look.</h2></div><p class="max-w-xs text-sm leading-relaxed text-locality-muted">Official store photography will be added to these prepared slots.</p></div>
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 md:grid-cols-3 md:grid-rows-2">
+        {gallery.map((item) => <figure class={`overflow-hidden rounded-sm bg-white ${item.ratio}`}><div class="flex h-full min-h-48 items-end bg-locality-navy p-5 text-white"><figcaption><span class="block text-xs font-black uppercase tracking-[0.16em] text-locality-teal">Store photo</span><span class="mt-2 block text-xl font-black">[ {item.label} ]</span><span class="mt-2 block text-xs text-white/55">/images/store/{item.file}</span></figcaption></div></figure>)}
+      </div>
+    </div>
+  </section>
+</MainLayout>

@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-locality-teal: #2fd5c8;
+  --color-locality-navy: #12252f;
+  --color-locality-cream: #e3dbc5;
+  --color-locality-ink: #171717;
+  --color-locality-muted: #6b7280;
+  --color-locality-line: #e5e7eb;
+  --font-sans: "Arial", sans-serif;
+}
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: #171717; font-family: Arial, sans-serif; }
+::selection { background: #2fd5c8; color: #12252f; }
+
+[data-menu-button] { min-width: 44px; min-height: 44px; }
+a, button { transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease; }

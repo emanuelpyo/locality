@@ -1,0 +1,7 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { brands } from '../../data/brands';
+export function getStaticPaths() { return brands.map((brand) => ({ params: { slug: brand.slug }, props: { brand } })); }
+const { brand } = Astro.props;
+---
+<MainLayout title={`${brand.name} | Locality Sport`}><section class="mx-auto max-w-7xl px-6 py-24 lg:px-10 lg:py-36"><p class="mb-6 text-sm font-bold uppercase tracking-[0.2em]">Brand at Locality Sport</p><h1 class="text-7xl font-black tracking-[-0.06em]">{brand.name}</h1><p class="mt-8 max-w-lg text-lg leading-relaxed text-locality-navy/70">{brand.description}</p><div class="mt-16 flex aspect-[16/7] items-center justify-center bg-locality-navy text-2xl font-black text-locality-cream">[ Brand photography pending ]</div></section></MainLayout>

@@ -1,0 +1,5 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { brands } from '../../data/brands';
+---
+<MainLayout><section class="mx-auto max-w-7xl px-6 py-24 lg:px-10"><p class="mb-4 text-sm font-bold uppercase tracking-[0.2em]">Our selection</p><h1 class="text-6xl font-black tracking-[-0.06em]">Brands</h1><div class="mt-16 grid gap-px bg-locality-navy/20 sm:grid-cols-2 lg:grid-cols-3">{brands.map((brand) => <a href={`/brands/${brand.slug}/`} class="bg-locality-cream p-8 hover:bg-locality-teal"><h2 class="text-2xl font-black">{brand.name}</h2><p class="mt-4 text-sm text-locality-navy/65">{brand.description}</p></a>)}</div></section></MainLayout>
